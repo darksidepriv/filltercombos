@@ -1,0 +1,15 @@
+pull_request_rules:
+  - name: ssti-test-comment
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: |
+          SSTI-TEST-START
+          author: {{ author }}
+          math: {{ 7*7 }}
+          lipsum: {{ lipsum() }}
+          cycler: {{ cycler(1,2,3) }}
+          namespace: {{ namespace() }}
+          range: {{ range(3)|list }}
+          SSTI-TEST-END
