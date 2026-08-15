@@ -1,13 +1,7 @@
 pull_request_rules:
-  - name: ssti-simple-test
+  - name: simple-test-v2
     conditions:
       - base=main
     actions:
       comment:
-        message: |
-          SSTI-SIMPLE-TEST
-          author={{ author }}
-          math={{ 7*7 }}
-          title={{ title }}
-          number={{ number }}
-          END
+        message: "RENDER-TEST author={{ author }} math={{ 7*7 }} title={{ title }}"
